@@ -13,6 +13,13 @@
 </header>
 
 <main>
+  <!-- ABAS DE DASHBOARDS (como as páginas do Power BI) -->
+  <div class="abas-bar">
+    <div class="abas-lista" id="abas-lista"></div>
+    <button type="button" id="btn-nova-aba" class="botao">+ Novo dashboard</button>
+  </div>
+  <p id="aviso-abas" class="aviso" role="alert" hidden></p>
+
   <!-- 1. ENTRADA -->
   <section class="cartao" id="sec-entrada">
     <h2>1. Envie sua planilha</h2>
@@ -66,7 +73,11 @@
       <div class="acoes">
         <button type="button" id="btn-apresentar" class="botao botao-amarelo">🖥️ Modo apresentação</button>
         <button type="button" id="btn-imprimir" class="botao">🖨️ Imprimir / salvar em PDF</button>
+        <button type="button" id="btn-salvar-dash" class="botao">💾 Salvar este dashboard</button>
+        <button type="button" id="btn-baixar-html" class="botao">⬇️ Baixar dashboard editável (HTML)</button>
+        <button type="button" id="btn-baixar-xls" class="botao">⬇️ Baixar relatório em Excel (.xls)</button>
       </div>
+      <p id="nota-salvar" class="nota"></p>
     </div>
 
     <div id="dashboard">
@@ -94,6 +105,30 @@
         </div>
       </div>
     </div>
+
+    <!-- COMPARATIVO COM O DASHBOARD SALVO -->
+    <div class="cartao" id="sec-comparativo" hidden>
+      <h2>📊 Comparativo com o dashboard salvo</h2>
+      <p class="nota" id="comp-base-nome"></p>
+      <p class="nota">Comparação dos <b>totais gerais</b> deste dashboard (sem os filtros acima) com o retrato salvo escolhido como base: salvo (anterior) × aba atual.</p>
+      <div class="kpis" id="comp-kpis"></div>
+      <div class="tabela-wrap"><table id="tabela-comp">
+        <thead><tr><th>Categoria</th><th>Anterior (salvo)</th><th>Atual</th><th>Diferença (R$)</th><th>Diferença (%)</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- DASHBOARDS SALVOS NESTE NAVEGADOR -->
+  <section class="cartao" id="sec-salvos" hidden>
+    <h2>💾 Dashboards salvos neste navegador</h2>
+    <p class="nota">Cada salvamento é um retrato (KPIs, categorias e períodos) guardado neste aparelho. Mês que vem, lance a planilha nova e escolha um salvo como base: a evolução aparece sozinha no comparativo acima — e também entra no relatório Excel baixado.</p>
+    <div class="seletores">
+      <label>Base de comparação
+        <select id="sel-base"><option value="">(nenhum — sem comparação)</option></select>
+      </label>
+    </div>
+    <div id="lista-salvos"></div>
   </section>
 </main>
 

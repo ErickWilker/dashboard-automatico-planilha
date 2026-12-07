@@ -55,6 +55,34 @@ th{color:var(--suave);text-transform:uppercase;font-size:11px;letter-spacing:.05
 td.num,th.num{text-align:right}
 footer{text-align:center;color:var(--suave);font-size:13px;padding:18px}
 .sem-dados{color:var(--suave);padding:22px;text-align:center}
+.nota{color:var(--suave);font-size:13px;margin:10px 0}
+.nota b{color:var(--texto)}
+
+/* Abas de dashboards */
+.abas-bar{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px;border-bottom:2px solid var(--borda);padding-bottom:0}
+.abas-lista{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.aba{display:flex;align-items:center;gap:4px;background:var(--cartao);border:1px solid var(--borda);border-bottom:none;border-radius:10px 10px 0 0;padding:9px 8px 9px 14px;cursor:pointer;color:var(--suave)}
+.aba.ativa{background:var(--cartao2);color:var(--texto);border-top:3px solid var(--amarelo);font-weight:600}
+.aba-nome{white-space:nowrap}
+.aba-btn{background:transparent;border:none;color:var(--suave);cursor:pointer;font-size:13px;padding:3px 6px;border-radius:5px}
+.aba-btn:hover{color:var(--texto);background:var(--borda)}
+#btn-nova-aba{margin-bottom:8px;padding:8px 14px;font-size:14px}
+
+/* Comparativo */
+.comp-valores{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--suave);margin-top:6px}
+.comp-valores b{color:var(--texto)}
+.comp-dif{font-size:19px !important;margin-top:8px}
+td.positivo,.valor.positivo{color:#7ac74f}
+td.negativo,.valor.negativo{color:var(--vermelho)}
+.selo{font-size:11px;border-radius:10px;padding:2px 8px;vertical-align:middle}
+.selo-novo{background:#1d3a1d;color:#7ac74f;border:1px solid #2e5b2e}
+.selo-sumiu{background:#3a2326;color:#ffb4b5;border:1px solid #6e2b30}
+
+/* Dashboards salvos */
+.salvo-item{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--cartao2);border:1px solid var(--borda);border-radius:10px;padding:12px 16px;margin-top:10px}
+.salvo-item small{color:var(--suave)}
+.salvo-acoes{display:flex;gap:8px;flex-wrap:wrap}
+.salvo-acoes .botao{padding:8px 14px;font-size:14px}
 
 /* Apresentação */
 #apresentacao{position:fixed;inset:0;background:#05070a;z-index:50;padding:26px 34px;overflow:auto}
@@ -71,7 +99,7 @@ footer{text-align:center;color:var(--suave);font-size:13px;padding:18px}
 /* Impressão: só o dashboard */
 @media print{
   body{background:#fff;color:#111}
-  .topo,.filtros,#sec-entrada,#sec-colunas,footer,#apresentacao{display:none !important}
+  .topo,.filtros,#sec-entrada,#sec-colunas,footer,#apresentacao,.abas-bar,#sec-salvos{display:none !important}
   .cartao,.kpi{background:#fff;border-color:#ccc}
   .kpi .valor,.cartao h3,#dashboard h1{color:#111}
   svg text{fill:#444}
