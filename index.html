@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Automático a partir de Planilha — estilo Power BI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <div class="logo"><span class="logo-quadrado"></span> Dashboard<b>Automático</b></div>
+  <div class="privacidade">🔒 Seus dados não saem do navegador — tudo é processado no seu aparelho, sem servidor.</div>
+</header>
+
+<main>
+  <!-- 1. ENTRADA -->
+  <section class="cartao" id="sec-entrada">
+    <h2>1. Envie sua planilha</h2>
+    <div class="entrada-grade">
+      <label class="upload" for="arquivo">
+        <span class="upload-icone">📤</span>
+        <span><strong>Enviar arquivo CSV</strong><br><small>ou .xlsx (quando estiver online)</small></span>
+        <input type="file" id="arquivo" accept=".csv,.txt,.xlsx,.xls" hidden>
+      </label>
+      <button type="button" id="btn-demo" class="botao botao-amarelo">▶ Usar dados de demonstração</button>
+    </div>
+    <details class="colar">
+      <summary>Não tem o arquivo agora? Cole os dados da planilha aqui</summary>
+      <textarea id="colar-dados" rows="6" placeholder="Data;Produto;Categoria;Quantidade;Valor&#10;05/01/2026;Fralda M;Infantil;10;1.250,00&#10;..."></textarea>
+      <button type="button" id="btn-colar" class="botao">Gerar dashboard dos dados colados</button>
+    </details>
+    <p id="aviso" class="aviso" role="alert" hidden></p>
+  </section>
+
+  <!-- 2. ANÁLISE / COLUNAS -->
+  <section class="cartao" id="sec-colunas" hidden>
+    <h2>2. Conferência das colunas <small>(detectamos automaticamente — corrija se precisar)</small></h2>
+    <div id="tipos-detectados" class="tipos"></div>
+    <div class="seletores">
+      <label>Coluna de data
+        <select id="sel-data"></select>
+      </label>
+      <label>Coluna de valor principal
+        <select id="sel-valor"></select>
+      </label>
+      <label>Coluna de categoria
+        <select id="sel-categoria"></select>
+      </label>
+    </div>
+  </section>
+
+  <!-- 3. FILTROS + DASHBOARD -->
+  <section id="sec-dashboard" hidden>
+    <div class="cartao filtros">
+      <h2>3. Filtros</h2>
+      <div class="seletores">
+        <label>Categoria
+          <select id="filtro-categoria"><option value="">Todas</option></select>
+        </label>
+        <label>De <input type="date" id="filtro-de"></label>
+        <label>Até <input type="date" id="filtro-ate"></label>
+        <label>Título da apresentação
+          <input type="text" id="titulo-relatorio" value="Relatório de Vendas" placeholder="Nome da empresa / relatório">
+        </label>
+      </div>
+      <div class="acoes">
+        <button type="button" id="btn-apresentar" class="botao botao-amarelo">🖥️ Modo apresentação</button>
+        <button type="button" id="btn-imprimir" class="botao">🖨️ Imprimir / salvar em PDF</button>
+      </div>
+    </div>
+
+    <div id="dashboard">
+      <h1 id="dash-titulo">Relatório de Vendas</h1>
+      <div class="kpis" id="kpis"></div>
+      <div class="grade-graficos">
+        <div class="cartao grafico">
+          <h3 id="titulo-linha">Evolução no tempo</h3>
+          <div id="graf-linha"></div>
+        </div>
+        <div class="cartao grafico">
+          <h3>Participação das maiores categorias</h3>
+          <div id="graf-rosca" class="rosca-wrap"></div>
+        </div>
+        <div class="cartao grafico grafico-largo">
+          <h3 id="titulo-barras">Total por categoria (top 10)</h3>
+          <div id="graf-barras"></div>
+        </div>
+        <div class="cartao grafico grafico-largo">
+          <h3>Ranking completo</h3>
+          <div class="tabela-wrap"><table id="tabela-ranking">
+            <thead><tr><th>#</th><th>Categoria</th><th>Total</th><th>% do total</th><th>Média</th><th>Registros</th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- MODO APRESENTAÇÃO -->
+<div id="apresentacao" hidden>
+  <div class="apres-topo">
+    <span id="apres-titulo">Relatório</span>
+    <span class="apres-controles">
+      <button type="button" id="apres-ant">◀ Anterior</button>
+      <span id="apres-indicador">1 / 3</span>
+      <button type="button" id="apres-prox">Próximo ▶</button>
+      <button type="button" id="apres-sair">✕ Sair (Esc)</button>
+    </span>
+  </div>
+  <section class="slide" data-slide="0"><h2 id="slide1-titulo"></h2><div class="kpis kpis-grandes" id="slide-kpis"></div></section>
+  <section class="slide" data-slide="1" hidden><h2>Evolução no tempo</h2><div id="slide-linha"></div></section>
+  <section class="slide" data-slide="2" hidden><h2>Categorias e ranking</h2><div class="slide-duas"><div id="slide-barras"></div><div class="tabela-wrap"><table id="slide-tabela"><thead><tr><th>#</th><th>Categoria</th><th>Total</th><th>%</th></tr></thead><tbody></tbody></table></div></div></section>
+</div>
+
+<footer>Feito para apresentações: envie a planilha, o dashboard nasce na hora. Nenhum dado é enviado para servidor.</footer>
+<script src="app.js"></script>
+</body>
+</html>
